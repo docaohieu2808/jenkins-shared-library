@@ -1,17 +1,24 @@
+# Monthly, one pull request per repository for all ecosystems (keeps Actions minutes and noise low).
 version: 2
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: monthly
 updates:
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: weekly
-  - package-ecosystem: docker
-    directory: /ci
-    schedule:
-      interval: weekly
-  - package-ecosystem: gradle
-    directory: /
-    schedule:
-      interval: weekly
-    ignore:
-      # Jenkins runs pipelines on Groovy 2.4; the tests must compile with the same line, so never bump it.
-      - dependency-name: "org.codehaus.groovy:groovy-all"
+- package-ecosystem: github-actions
+  directory: /
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: docker
+  directory: /ci
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: gradle
+  directory: /
+  ignore:
+  - dependency-name: org.codehaus.groovy:groovy-all
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
