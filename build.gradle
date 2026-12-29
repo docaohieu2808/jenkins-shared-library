@@ -4,8 +4,15 @@ plugins {
 }
 
 repositories {
+    // com.lesfurets releases after 1.1 are only in the Jenkins repository. Asking Maven Central for them first
+    // fails the build whenever Central rate-limits a shared CI runner (HTTP 429 instead of "not found").
+    exclusiveContent {
+        forRepository {
+            maven { url = 'https://repo.jenkins-ci.org/releases/' }
+        }
+        filter { includeGroup 'com.lesfurets' }
+    }
     mavenCentral()
-    maven { url = 'https://repo.jenkins-ci.org/releases/' }
 }
 
 java {
