@@ -4,13 +4,16 @@ plugins {
 }
 
 repositories {
-    // com.lesfurets releases after 1.1 are only in the Jenkins repository. Asking Maven Central for them first
+    // jenkins-pipeline-unit (after 1.1) and groovy-cps are only in the Jenkins repository. Asking Maven Central first
     // fails the build whenever Central rate-limits a shared CI runner (HTTP 429 instead of "not found").
     exclusiveContent {
         forRepository {
             maven { url = 'https://repo.jenkins-ci.org/releases/' }
         }
-        filter { includeGroup 'com.lesfurets' }
+        filter {
+            includeGroup 'com.lesfurets'
+            includeGroup 'com.cloudbees' // groovy-cps, pulled in by jenkins-pipeline-unit
+        }
     }
     mavenCentral()
 }
